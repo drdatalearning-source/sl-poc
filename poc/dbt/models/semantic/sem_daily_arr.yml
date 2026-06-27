@@ -1,0 +1,57 @@
+# NEW (Fusion) semantic-layer spec — embedded under the model entry.
+models:
+  - name: mart_daily_arr
+    description: "Account Daily ARR at invoice-line grain"
+    semantic_model:
+      enabled: true
+    agg_time_dimension: validity_date
+    columns:
+      # --- entities (account shared with mart_waterfall_arr -> cross-model query) ---
+      - name: daily_pk
+        entity:
+          name: daily
+          type: primary
+      - name: account_id
+        entity:
+          name: account
+          type: foreign
+
+      # --- time dimension ---
+      - name: validity_date
+        granularity: day
+        dimension:
+          type: time
+
+      # --- categorical dimensions ---
+      - name: product
+        dimension:
+          type: categorical
+      - name: sub_product
+        dimension:
+          type: categorical
+      - name: channel
+        dimension:
+          type: categorical
+      - name: class_name
+        dimension:
+          type: categorical
+      - name: sfdc_account_id
+        dimension:
+          type: categorical
+      - name: is_ps
+        dimension:
+          type: categorical
+      - name: is_essential
+        dimension:
+          type: categorical
+      - name: invoice_id
+        dimension:
+          type: categorical
+
+    # --- simple metric ---
+    metrics:
+      - name: daily_arr
+        label: Daily ARR
+        type: simple
+        agg: sum
+        expr: arr

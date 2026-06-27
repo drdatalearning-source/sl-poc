@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: metricflow_time_spine
+    description: "Daily time spine (2020-2027) — required by MetricFlow for all time-based metrics."
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        description: "Base date column, day granularity."
+        granularity: day

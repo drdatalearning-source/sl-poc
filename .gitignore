@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# SQLMesh state and cache
+poc/sqlmesh/.sqlmesh/
+
+# dbt
+poc/dbt/target/
+poc/dbt/logs/
+poc/dbt/.user.yml
+
+# Credentials — fill these in locally, never commit
+poc/sqlmesh/config.yaml

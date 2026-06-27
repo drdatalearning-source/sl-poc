@@ -1,0 +1,120 @@
+# NEW (Fusion) semantic-layer spec — embedded under the model entry.
+# Replaces the legacy `semantic_models:` / `metrics:` top-level format, which
+# Fusion parses but does NOT register as queryable (see notes.md, Step 13).
+models:
+  - name: mart_waterfall_arr
+    description: "ARR Waterfall — movement metrics at account x date x product x tier grain"
+    semantic_model:
+      enabled: true
+    agg_time_dimension: date
+    columns:
+      # --- entities ---
+      - name: waterfall_pk
+        entity:
+          name: waterfall
+          type: primary
+      - name: account_id
+        entity:
+          name: account
+          type: foreign
+
+      # --- time dimension ---
+      - name: date
+        granularity: month
+        dimension:
+          type: time
+
+      # --- categorical dimensions ---
+      - name: product
+        dimension:
+          type: categorical
+      - name: sub_product
+        dimension:
+          type: categorical
+      - name: class_name
+        dimension:
+          type: categorical
+      - name: ht_lt
+        dimension:
+          type: categorical
+      - name: region
+        dimension:
+          type: categorical
+      - name: segment
+        dimension:
+          type: categorical
+      - name: tam
+        dimension:
+          type: categorical
+      - name: sales_rep
+        dimension:
+          type: categorical
+      - name: signupsource
+        dimension:
+          type: categorical
+
+    # --- simple metrics (replace legacy measures; agg + expr inline) ---
+    metrics:
+      - name: ending_arr
+        label: Ending ARR
+        type: simple
+        agg: sum
+        expr: arr
+      - name: ending_arr_contracted
+        label: Ending ARR (Contracted)
+        type: simple
+        agg: sum
+        expr: "case when class_id = 1 then arr else 0 end"
+      - name: ending_arr_on_demand
+        label: Ending ARR (On-Demand)
+        type: simple
+        agg: sum
+        expr: "case when class_id = 2 then arr else 0 end"
+      - name: ending_arr_ht
+        label: Ending ARR (HT)
+        type: simple
+        agg: sum
+        expr: "case when ht_lt = 'HT' then arr else 0 end"
+      - name: ending_arr_lt
+        label: Ending ARR (LT)
+        type: simple
+        agg: sum
+        expr: "case when ht_lt = 'LT' then arr else 0 end"
+      - name: new_arr
+        label: New ARR
+        type: simple
+        agg: sum
+        expr: new_arr
+      - name: expansion_arr
+        label: Expansion ARR
+        type: simple
+        agg: sum
+        expr: expansion_arr
+      - name: shrink_arr
+        label: Shrink ARR
+        type: simple
+        agg: sum
+        expr: shrink_arr
+      - name: churn_arr
+        label: Churn ARR
+        type: simple
+        agg: sum
+        expr: churn_arr
+      - name: graduation_arr
+        label: Graduation ARR
+        type: simple
+        agg: sum
+        expr: graduation_arr
+
+# --- derived metric (top-level; references the simple metrics above) ---
+metrics:
+  - name: net_new_arr
+    label: Net New ARR
+    type: derived
+    expr: new_arr + expansion_arr + shrink_arr + churn_arr + graduation_arr
+    input_metrics:
+      - name: new_arr
+      - name: expansion_arr
+      - name: shrink_arr
+      - name: churn_arr
+      - name: graduation_arr

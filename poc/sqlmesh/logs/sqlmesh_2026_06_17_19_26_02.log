@@ -1,0 +1,87 @@
+2026-06-17 19:26:02,803 - MainThread - sqlmesh.core.console - WARNING - The snowflake engine is not recommended for storing SQLMesh state in production deployments. Please see https://sqlmesh.readthedocs.io/en/stable/guides/configuration/#state-connection for a list of recommended engines and more information. (console.py:2335)
+2026-06-17 19:26:02,807 - MainThread - snowflake.connector.connection - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.10, Platform: macOS-26.3.1-arm64-arm-64bit (connection.py:638)
+2026-06-17 19:26:02,807 - MainThread - snowflake.connector.connection - INFO - Connecting to GLOBAL Snowflake domain (connection.py:1760)
+2026-06-17 19:26:22,045 - MainThread - sqlmesh.core.plan.evaluator - INFO - Evaluating plan stage CreateSnapshotRecordsStage (evaluator.py:123)
+2026-06-17 19:26:28,745 - MainThread - sqlmesh.core.plan.evaluator - INFO - Evaluating plan stage PhysicalLayerSchemaCreationStage (evaluator.py:123)
+2026-06-17 19:26:28,749 - ThreadPoolExecutor-19_0 - sqlmesh.core.snapshot.evaluator - INFO - Creating schema 'POC_DB.sqlmesh__DWH' (evaluator.py:1468)
+2026-06-17 19:26:28,750 - ThreadPoolExecutor-19_0 - snowflake.connector.connection - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.10, Platform: macOS-26.3.1-arm64-arm-64bit (connection.py:638)
+2026-06-17 19:26:28,751 - ThreadPoolExecutor-19_0 - snowflake.connector.connection - INFO - Connecting to GLOBAL Snowflake domain (connection.py:1760)
+2026-06-17 19:26:31,578 - ThreadPoolExecutor-19_0 - sqlmesh.core.engine_adapter.base - INFO - Executing SQL: /* SQLMESH_PLAN: e81fe000b3464cff83e80246612375a9 */ CREATE SCHEMA IF NOT EXISTS "POC_DB"."sqlmesh__DWH" (base.py:2629)
+2026-06-17 19:26:32,141 - MainThread - sqlmesh.core.plan.evaluator - INFO - Evaluating plan stage BackfillStage (evaluator.py:123)
+2026-06-17 19:26:32,148 - ThreadPoolExecutor-21_0 - sqlmesh.core.snapshot.evaluator - INFO - Listing data objects in schema POC_DB.sqlmesh__DWH (evaluator.py:1635)
+2026-06-17 19:26:32,149 - ThreadPoolExecutor-21_0 - snowflake.connector.connection - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.10, Platform: macOS-26.3.1-arm64-arm-64bit (connection.py:638)
+2026-06-17 19:26:32,149 - ThreadPoolExecutor-21_0 - snowflake.connector.connection - INFO - Connecting to GLOBAL Snowflake domain (connection.py:1760)
+2026-06-17 19:26:34,944 - ThreadPoolExecutor-21_0 - sqlmesh.core.engine_adapter.base - INFO - Executing SQL: /* SQLMESH_PLAN: e81fe000b3464cff83e80246612375a9 */ SELECT CURRENT_DATABASE() (base.py:2629)
+2026-06-17 19:26:35,208 - ThreadPoolExecutor-21_0 - sqlmesh.core.engine_adapter.base - INFO - Executing SQL: /* SQLMESH_PLAN: e81fe000b3464cff83e80246612375a9 */ SELECT CURRENT_DATABASE() (base.py:2629)
+2026-06-17 19:26:35,562 - ThreadPoolExecutor-21_0 - sqlmesh.core.engine_adapter.base - INFO - Executing SQL: /* SQLMESH_PLAN: e81fe000b3464cff83e80246612375a9 */ SELECT DISTINCT "TABLE_CATALOG" AS "catalog", "TABLE_NAME" AS "name", "TABLE_SCHEMA" AS "schema_name", CASE WHEN "TABLE_TYPE" = 'BASE TABLE' AND "IS_DYNAMIC" = 'YES' THEN 'MANAGED_TABLE' WHEN "TABLE_TYPE" = 'BASE TABLE' THEN 'TABLE' WHEN "TABLE_TYPE" = 'TEMPORARY TABLE' THEN 'TABLE' WHEN "TABLE_TYPE" = 'LOCAL TEMPORARY' THEN 'TABLE' WHEN "TABLE_TYPE" = 'EXTERNAL TABLE' THEN 'TABLE' WHEN "TABLE_TYPE" = 'EVENT TABLE' THEN 'TABLE' WHEN "TABLE_TYPE" = 'VIEW' THEN 'VIEW' WHEN "TABLE_TYPE" = 'MATERIALIZED VIEW' THEN 'MATERIALIZED_VIEW' ELSE "TABLE_TYPE" END AS "type", "CLUSTERING_KEY" AS "clustering_key" FROM "POC_DB"."INFORMATION_SCHEMA"."TABLES" WHERE ("TABLE_SCHEMA" = 'sqlmesh__DWH' AND "TABLE_NAME" IN ('DWH__WATERFALL_MONTHLY__1564135438')) AND NOT "TABLE_NAME" LIKE 'SNOWPARK_TEMP_TABLE%' (base.py:2629)
+2026-06-17 19:26:36,589 - ThreadPoolExecutor-26_0 - sqlmesh.core.snapshot.evaluator - INFO - Evaluating snapshot SnapshotId<"POC_DB"."DWH"."WATERFALL_MONTHLY": 2839114721> (evaluator.py:730)
+2026-06-17 19:26:36,590 - ThreadPoolExecutor-26_0 - snowflake.connector.connection - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.10, Platform: macOS-26.3.1-arm64-arm-64bit (connection.py:638)
+2026-06-17 19:26:36,590 - ThreadPoolExecutor-26_0 - snowflake.connector.connection - INFO - Connecting to GLOBAL Snowflake domain (connection.py:1760)
+2026-06-17 19:26:37,519 - ThreadPoolExecutor-26_0 - sqlmesh.core.snapshot.evaluator - INFO - Inserting data for snapshot SnapshotId<"POC_DB"."DWH"."WATERFALL_MONTHLY": 2839114721> (evaluator.py:971)
+2026-06-17 19:26:37,530 - ThreadPoolExecutor-26_0 - sqlmesh.core.snapshot.evaluator - INFO - Inserting batch (2022-01-01 00:00:00, 2026-06-17 00:00:00) into POC_DB.sqlmesh__DWH.DWH__WATERFALL_MONTHLY__1564135438' (evaluator.py:1003)
+2026-06-17 19:26:37,531 - ThreadPoolExecutor-26_0 - sqlmesh.core.snapshot.evaluator - INFO - Replacing view 'POC_DB.sqlmesh__DWH.DWH__WATERFALL_MONTHLY__1564135438' (evaluator.py:2754)
+2026-06-17 19:26:37,534 - ThreadPoolExecutor-26_0 - sqlmesh.core.engine_adapter.base - INFO - Executing SQL: /* SQLMESH_PLAN: e81fe000b3464cff83e80246612375a9 */ CREATE OR REPLACE VIEW "POC_DB"."sqlmesh__DWH"."DWH__WATERFALL_MONTHLY__1564135438" ("MONTH", "REGION", "PRODUCT", "ENDING_ARR", "NEW_ARR", "EXPANSION_ARR", "SHRINK_ARR", "CHURN_ARR", "NET_NEW_ARR") COPY GRANTS AS SELECT DATE_TRUNC('MONTH', "POC_DB"."DWH"."MART_WATERFALL_ARR"."DATE") AS "MONTH", "POC_DB"."DWH"."MART_WATERFALL_ARR"."REGION" AS "REGION", "POC_DB"."DWH"."MART_WATERFALL_ARR"."PRODUCT" AS "PRODUCT", METRIC_AGG("ENDING_ARR") AS "ENDING_ARR", METRIC_AGG("NEW_ARR") AS "NEW_ARR", METRIC_AGG("EXPANSION_ARR") AS "EXPANSION_ARR", METRIC_AGG("SHRINK_ARR") AS "SHRINK_ARR", METRIC_AGG("CHURN_ARR") AS "CHURN_ARR", METRIC_AGG("NET_NEW_ARR") AS "NET_NEW_ARR" FROM "POC_DB"."__SEMANTIC"."__TABLE" AS "__TABLE" GROUP BY 1, 2, 3 (base.py:2629)
+2026-06-17 19:26:37,807 - MainThread - sqlmesh.core.scheduler - INFO - Execution failed for node EvaluateNode(snapshot_name='"POC_DB"."DWH"."WATERFALL_MONTHLY"', interval=(1640995200000, 1781654400000), batch_index=0) (scheduler.py:618)
+Traceback (most recent call last):
+  File "/Users/dominiquerozenberg/dataguild-projects/sl-poc/.venv/lib/python3.12/site-packages/sqlmesh/utils/concurrency.py", line 69, in _process_node
+    self.fn(node)
+  File "/Users/dominiquerozenberg/dataguild-projects/sl-poc/.venv/lib/python3.12/site-packages/sqlmesh/core/scheduler.py", line 554, in run_node
+    audit_results = self.evaluate(
+                    ^^^^^^^^^^^^^^
+  File "/Users/dominiquerozenberg/dataguild-projects/sl-poc/.venv/lib/python3.12/site-packages/sqlmesh/core/scheduler.py", line 229, in evaluate
+    wap_id = self.snapshot_evaluator.evaluate(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dominiquerozenberg/dataguild-projects/sl-poc/.venv/lib/python3.12/site-packages/sqlmesh/core/snapshot/evaluator.py", line 186, in evaluate
+    result = self._evaluate_snapshot(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dominiquerozenberg/dataguild-projects/sl-poc/.venv/lib/python3.12/site-packages/sqlmesh/core/snapshot/evaluator.py", line 840, in _evaluate_snapshot
+    self._render_and_insert_snapshot(
+  File "/Users/dominiquerozenberg/dataguild-projects/sl-poc/.venv/lib/python3.12/site-packages/sqlmesh/core/snapshot/evaluator.py", line 1060, in _render_and_insert_snapshot
+    apply(query_or_df, index)
+  File "/Users/dominiquerozenberg/dataguild-projects/sl-poc/.venv/lib/python3.12/site-packages/sqlmesh/core/snapshot/evaluator.py", line 1009, in apply
+    evaluation_strategy.insert(
+  File "/Users/dominiquerozenberg/dataguild-projects/sl-poc/.venv/lib/python3.12/site-packages/sqlmesh/core/snapshot/evaluator.py", line 2763, in insert
+    self.adapter.create_view(
+  File "/Users/dominiquerozenberg/dataguild-projects/sl-poc/.venv/lib/python3.12/site-packages/sqlmesh/core/engine_adapter/shared.py", line 318, in internal_wrapper
+    return func(*list_args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dominiquerozenberg/dataguild-projects/sl-poc/.venv/lib/python3.12/site-packages/sqlmesh/core/engine_adapter/snowflake.py", line 291, in create_view
+    super().create_view(
+  File "/Users/dominiquerozenberg/dataguild-projects/sl-poc/.venv/lib/python3.12/site-packages/sqlmesh/core/engine_adapter/shared.py", line 318, in internal_wrapper
+    return func(*list_args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dominiquerozenberg/dataguild-projects/sl-poc/.venv/lib/python3.12/site-packages/sqlmesh/core/engine_adapter/base.py", line 1348, in create_view
+    self.execute(
+  File "/Users/dominiquerozenberg/dataguild-projects/sl-poc/.venv/lib/python3.12/site-packages/sqlmesh/core/engine_adapter/base.py", line 2606, in execute
+    self._execute(sql, track_rows_processed, **kwargs)
+  File "/Users/dominiquerozenberg/dataguild-projects/sl-poc/.venv/lib/python3.12/site-packages/sqlmesh/core/engine_adapter/base.py", line 2638, in _execute
+    self.cursor.execute(sql, **kwargs)
+  File "/Users/dominiquerozenberg/dataguild-projects/sl-poc/.venv/lib/python3.12/site-packages/snowflake/connector/cursor.py", line 1142, in execute
+    Error.errorhandler_wrapper(self.connection, self, error_class, errvalue)
+  File "/Users/dominiquerozenberg/dataguild-projects/sl-poc/.venv/lib/python3.12/site-packages/snowflake/connector/errors.py", line 298, in errorhandler_wrapper
+    handed_over = Error.hand_to_other_handler(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dominiquerozenberg/dataguild-projects/sl-poc/.venv/lib/python3.12/site-packages/snowflake/connector/errors.py", line 354, in hand_to_other_handler
+    cursor.errorhandler(connection, cursor, error_class, error_value)
+  File "/Users/dominiquerozenberg/dataguild-projects/sl-poc/.venv/lib/python3.12/site-packages/snowflake/connector/errors.py", line 229, in default_errorhandler
+    raise error_class(
+snowflake.connector.errors.ProgrammingError: 002003 (02000): 01c51cfa-020a-b39c-0003-f7b60001a31a: SQL compilation error:
+Schema 'POC_DB.__SEMANTIC' does not exist or not authorized.
+
+The above exception was the direct cause of the following exception:
+
+sqlmesh.utils.concurrency.NodeExecutionFailedError: Execution failed for node EvaluateNode(snapshot_name='"POC_DB"."DWH"."WATERFALL_MONTHLY"', interval=(1640995200000, 1781654400000), batch_index=0)
+2026-06-17 19:26:38,053 - MainThread - sqlmesh.core.context - INFO - Plan application failed. (context.py:1816)
+Traceback (most recent call last):
+  File "/Users/dominiquerozenberg/dataguild-projects/sl-poc/.venv/lib/python3.12/site-packages/sqlmesh/core/context.py", line 1808, in apply
+    self._apply(plan, circuit_breaker)
+  File "/Users/dominiquerozenberg/dataguild-projects/sl-poc/.venv/lib/python3.12/site-packages/sqlmesh/core/context.py", line 2602, in _apply
+    self._scheduler.create_plan_evaluator(self).evaluate(
+  File "/Users/dominiquerozenberg/dataguild-projects/sl-poc/.venv/lib/python3.12/site-packages/sqlmesh/core/plan/evaluator.py", line 105, in evaluate
+    self._evaluate_stages(plan_stages, plan)
+  File "/Users/dominiquerozenberg/dataguild-projects/sl-poc/.venv/lib/python3.12/site-packages/sqlmesh/core/plan/evaluator.py", line 125, in _evaluate_stages
+    handler(stage, plan)
+  File "/Users/dominiquerozenberg/dataguild-projects/sl-poc/.venv/lib/python3.12/site-packages/sqlmesh/core/plan/evaluator.py", line 264, in visit_backfill_stage
+    raise PlanError("Plan application failed.")
+sqlmesh.utils.errors.PlanError: Plan application failed.
+2026-06-17 19:26:38,276 - MainThread - root - INFO - Shutting down the event dispatcher (dispatcher.py:159)

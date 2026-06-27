@@ -1,0 +1,4 @@
+2026-06-17 19:21:30,880 - MainThread - sqlmesh.core.console - WARNING - The snowflake engine is not recommended for storing SQLMesh state in production deployments. Please see https://sqlmesh.readthedocs.io/en/stable/guides/configuration/#state-connection for a list of recommended engines and more information. (console.py:2335)
+2026-06-17 19:21:30,884 - MainThread - snowflake.connector.connection - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.10, Platform: macOS-26.3.1-arm64-arm-64bit (connection.py:638)
+2026-06-17 19:21:30,884 - MainThread - snowflake.connector.connection - INFO - Connecting to GLOBAL Snowflake domain (connection.py:1760)
+2026-06-17 19:21:41,302 - MainThread - root - INFO - Shutting down the event dispatcher (dispatcher.py:159)

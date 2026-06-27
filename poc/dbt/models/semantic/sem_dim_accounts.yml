@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: dim_accounts
+    description: "Account dimension — one row per account; primary entity for cross-model joins."
+    semantic_model:
+      enabled: true
+    columns:
+      - name: account_id
+        entity:
+          name: account
+          type: primary
+      - name: account_name
+        dimension:
+          type: categorical
